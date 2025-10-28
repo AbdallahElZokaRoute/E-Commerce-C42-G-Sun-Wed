@@ -1,0 +1,24 @@
+<resources>
+    <string name="app_name">E-Commerce C42 G Sun Wed</string>
+    <string name="application_main_logo">Application Main Logo</string>
+    <string name="email">Email</string>
+    <string name="enter_an_email">Enter an email...</string>
+    <string name="password">Password</string>
+    <string name="enter_an_password">Enter your password...</string>
+    <string name="login_screen_image">Login Screen Image</string>
+    <string name="welcome_back_to_route">Welcome Back To Route</string>
+    <string name="please_sign_in_with_your_mail">Please sign in with your mail</string>
+    <string name="login">Login</string>
+    <string name="don_t_have_an_account_create_account">Don’t have an account? Create Account</string>
+    <string name="full_name">Full name</string>
+    <string name="phone_number">Phone Number</string>
+    <string name="enter_a_full_name">Enter your full name ...</string>
+    <string name="enter_your_phone_number">Enter your phone number...</string>
+    <string name="register">Sign up</string>
+    <string name="email_cant_be_empty">Email cannot Be empty</string>
+    <string name="email_cant_be_blank">Email cannot Be blank</string>
+    <string name="password_cant_be_empty">password cannot Be empty</string>
+    <string name="full_name_cant_be_empty">Full name cannot Be empty</string>
+    <string name="phone_number_cant_be_empty">Phone number cannot Be empty</string>
+    <string name="ok">OK</string>
+</resources>
