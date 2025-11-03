@@ -10,6 +10,7 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.layout.ContentScale
@@ -22,6 +23,8 @@ import androidx.navigation.NavHostController
 import androidx.navigation.compose.rememberNavController
 import com.route.domain.base.Resource
 import com.route.e_commercec42gsunwed.HomeDestination
+import com.route.e_commercec42gsunwed.LocalNavController
+import com.route.e_commercec42gsunwed.LoginDestination
 import com.route.e_commercec42gsunwed.R
 import com.route.e_commercec42gsunwed.screens.login.ECommerceAlertDialog
 import com.route.e_commercec42gsunwed.screens.login.ECommerceLoading
@@ -32,9 +35,9 @@ import com.route.e_commercec42gsunwed.utils.AuthTextField
 fun RegisterScreen(
     modifier: Modifier = Modifier,
     viewModel: RegisterViewModel = hiltViewModel(),
-    navController: NavHostController
 ) {
     val scheme = MaterialTheme.colorScheme
+//   Provider    Bloc
     Column(
         modifier = modifier
             .fillMaxSize()
@@ -82,22 +85,52 @@ fun RegisterScreen(
             text = stringResource(R.string.register),
             modifier = Modifier.padding(top = 60.dp, bottom = 12.dp)
         ) {
-            viewModel.register()
+            viewModel.doIntent(RegisterContract.Intents.RegisterClick)
         }
     }
-    val state = viewModel.state.value
-    when (state) {
-        is Resource.Error -> {
-            ECommerceAlertDialog(errorMessage = state.errorMessage)
+    TriggerEvents(viewModel)
+    RenderStates(viewModel)
+}
+
+@Composable
+fun TriggerEvents(viewModel: RegisterViewModel) {
+    val event = viewModel.events.value
+    val navController = LocalNavController.current
+    when (event) {
+        RegisterContract.Events.Idle -> {}
+        RegisterContract.Events.NavigateToHomeEvent -> {
+            LaunchedEffect(Unit) {
+                navController.popBackStack(LoginDestination, true)
+                navController.navigate(HomeDestination)
+            }
         }
 
-        is Resource.Initial -> {}
-        is Resource.Loading -> {
+        is RegisterContract.Events.ShowErrorMessage -> {
+            ECommerceAlertDialog(event.errorMessage)
+        }
+
+        RegisterContract.Events.ShowLoading -> {
             ECommerceLoading()
         }
+    }
+}
 
-        is Resource.Success -> {
-            navController.navigate(HomeDestination)
+@Composable
+fun RenderStates(viewModel: RegisterViewModel) {
+    val state = viewModel.states.value
+    when (state) {
+        is RegisterContract.States.Error -> {
+
+        }
+
+        RegisterContract.States.Idle -> {}
+        RegisterContract.States.Loading -> {
+            // Data Store
+            // Unit Testing 
+        }
+
+        is RegisterContract.States.Success -> {
+
         }
     }
 }
@@ -105,6 +138,6 @@ fun RegisterScreen(
 @Preview
 @Composable
 private fun RegisterScreenPreview() {
-    RegisterScreen(navController = rememberNavController())
+    RegisterScreen()
 
 }

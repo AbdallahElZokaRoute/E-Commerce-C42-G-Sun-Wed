@@ -1,10 +1,10 @@
 package com.route.e_commercec42gsunwed.screens.register
 
+import androidx.compose.runtime.State
 import androidx.compose.runtime.mutableStateOf
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.route.domain.base.Resource
-import com.route.domain.entities.auth.AuthResponseEntity
 import com.route.domain.entities.auth.request.RegisterRequestEntity
 import com.route.domain.usecases.RegisterUseCase
 import com.route.e_commercec42gsunwed.R
@@ -15,7 +15,7 @@ import javax.inject.Inject
 @HiltViewModel
 class RegisterViewModel @Inject constructor(
     private val registerUseCase: RegisterUseCase,
-) : ViewModel() {
+) : ViewModel(), RegisterContract.ViewModel {
     val emailState = mutableStateOf("")
     val emailErrorState = mutableStateOf<Int?>(null)
     val fullNameState = mutableStateOf("")
@@ -24,7 +24,23 @@ class RegisterViewModel @Inject constructor(
     val passwordErrorState = mutableStateOf<Int?>(null)
     val phoneNumberState = mutableStateOf("")
     val phoneNumberErrorState = mutableStateOf<Int?>(null)
-    val state = mutableStateOf<Resource<AuthResponseEntity?>>(Resource.Initial())
+    private val _states = mutableStateOf<RegisterContract.States>(RegisterContract.States.Idle)
+
+    override val states: State<RegisterContract.States>
+        get() = _states
+    private val _events = mutableStateOf<RegisterContract.Events>(RegisterContract.Events.Idle)
+    override val events: State<RegisterContract.Events>
+        get() = _events
+
+    override fun doIntent(intent: RegisterContract.Intents) {
+        when (intent) {
+            RegisterContract.Intents.Idle -> {}
+            RegisterContract.Intents.RegisterClick -> {
+                register()
+            }
+        }
+    }
+
     fun register() {
         if (validateFields()) {
             viewModelScope.launch {
@@ -38,7 +54,27 @@ class RegisterViewModel @Inject constructor(
                     )
                 )
                 response.collect {
-                    state.value = it
+                    when (it) {
+                        is Resource.Error -> {
+                            _events.value =
+                                RegisterContract.Events.ShowErrorMessage(it.errorMessage)
+                            _states.value = RegisterContract.States.Error(it.errorMessage)
+                        }
+
+                        is Resource.Initial -> {}
+                        is Resource.Loading -> {
+                            _events.value = RegisterContract.Events.ShowLoading
+                            _states.value = RegisterContract.States.Loading
+                        }
+
+                        is Resource.Success -> {
+                            if (it.data != null) {
+                                _states.value = RegisterContract.States.Success(it.data!!)
+                                // Todo Data Store save Token
+                                _events.value = RegisterContract.Events.NavigateToHomeEvent
+                            }
+                        }
+                    }
                 }
             }
         }

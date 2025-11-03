@@ -19,6 +19,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
@@ -37,16 +38,20 @@ import androidx.navigation.NavHostController
 import androidx.navigation.compose.rememberNavController
 import com.route.domain.base.Resource
 import com.route.e_commercec42gsunwed.HomeDestination
+import com.route.e_commercec42gsunwed.LocalNavController
+import com.route.e_commercec42gsunwed.LoginDestination
 import com.route.e_commercec42gsunwed.R
 import com.route.e_commercec42gsunwed.RegistrationDestination
+import com.route.e_commercec42gsunwed.SplashDestination
+import com.route.e_commercec42gsunwed.screens.splash.SplashScreen
 import com.route.e_commercec42gsunwed.utils.AuthButton
 import com.route.e_commercec42gsunwed.utils.AuthTextField
+import kotlinx.coroutines.delay
 
 @Composable
 fun LoginScreen(
     modifier: Modifier = Modifier,
     viewModel: LoginViewModel = hiltViewModel(),
-    navController: NavHostController
 ) {
     val scheme = MaterialTheme.colorScheme
     Column(
@@ -102,7 +107,7 @@ fun LoginScreen(
             text = stringResource(R.string.login),
             modifier = Modifier.padding(top = 60.dp, bottom = 12.dp)
         ) {
-            viewModel.login()
+            viewModel.doIntent(LoginContract.Intents.LoginClicked)
         }
         Text(
             stringResource(R.string.don_t_have_an_account_create_account),
@@ -111,24 +116,55 @@ fun LoginScreen(
 
             fontSize = 18.sp,
             modifier = Modifier.clickable(true) {
-                navController.navigate(RegistrationDestination)
+                viewModel.doIntent(LoginContract.Intents.RegisterClicked)
             }
         )
     }
-    val state = viewModel.state.value
-    when (state) {
-        is Resource.Error -> {
-            ECommerceAlertDialog(errorMessage = state.errorMessage)
+    RenderStates(viewModel)
+    TriggerEvent(viewModel)
+
+}
+
+@Composable
+fun TriggerEvent(viewModel: LoginViewModel) {
+    val navHostController = LocalNavController.current
+    val event = viewModel.events.value
+    when (event) {
+        LoginContract.Events.Idle -> {}
+        LoginContract.Events.NavigateToHome -> {
+            LaunchedEffect(Unit) {
+                navHostController.popBackStack(LoginDestination, true)
+                delay(200)
+                navHostController.navigate(HomeDestination)
+            }
         }
 
-        is Resource.Initial -> {}
-        is Resource.Loading -> {
+        LoginContract.Events.NavigateToRegistration -> {
+            LaunchedEffect(Unit) {
+                navHostController.navigate(RegistrationDestination)
+            }
+        }
+
+        LoginContract.Events.ShowLoading -> {
             ECommerceLoading()
         }
+    }
+}
 
-        is Resource.Success -> {
-            navController.navigate(HomeDestination)
+@Composable
+fun RenderStates(viewModel: LoginViewModel) {
+    val state = viewModel.states.value
+    when (state) {
+        is LoginContract.States.Error -> {
+            ECommerceAlertDialog(state.errorMessage)
         }
+
+        LoginContract.States.Idle -> {}
+        LoginContract.States.Loading -> {
+
+        }
+
+        is LoginContract.States.Success -> {}
     }
 }
 
@@ -168,6 +204,6 @@ fun ECommerceLoading(modifier: Modifier = Modifier) {
 @Preview
 @Composable
 private fun LoginScreenPreview() {
-    LoginScreen(navController = rememberNavController())
+    LoginScreen()
 
 }

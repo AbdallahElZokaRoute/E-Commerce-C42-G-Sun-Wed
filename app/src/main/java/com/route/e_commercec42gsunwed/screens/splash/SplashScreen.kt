@@ -1,5 +1,6 @@
 package com.route.e_commercec42gsunwed.screens.splash
 
+import android.util.Log
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
@@ -15,12 +16,14 @@ import androidx.compose.ui.draw.blur
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.rememberNavController
+import com.route.e_commercec42gsunwed.LocalNavController
 import com.route.e_commercec42gsunwed.LoginDestination
 import com.route.e_commercec42gsunwed.R
 import com.route.e_commercec42gsunwed.SplashDestination
@@ -29,12 +32,20 @@ import kotlinx.coroutines.delay
 
 
 @Composable
-fun SplashScreen(modifier: Modifier = Modifier, navController: NavHostController) {
+fun SplashScreen(modifier: Modifier = Modifier) {
     val backgroundColor = MaterialTheme.colorScheme.primary
+    val navController = LocalNavController.current
     LaunchedEffect(Unit) {
         delay(2_000) // 2_000 millis-> 2 Seconds
+        Log.e("Splash", "SplashScreen: Splash 1")
+        navController.popBackStack(SplashDestination, true)
+        Log.e("Splash", "SplashScreen: Splash 2 After Pop Back Stack")
+        delay(200)
+        Log.e("Splash", "SplashScreen: Splash 3 After Delay")
         navController.navigate(LoginDestination)
-//        navController.popBackStack(SplashDestination, true)
+        Log.e("Splash", "SplashScreen: Splash 4 After navigation")
+
+        //        navController.popBackStack(SplashDestination, true)
     }
     Column(
         modifier = modifier
@@ -70,5 +81,5 @@ fun SplashScreen(modifier: Modifier = Modifier, navController: NavHostController
 @Preview
 @Composable
 private fun SplashScreenPreview() {
-    SplashScreen(navController = rememberNavController())
+    SplashScreen()
 }

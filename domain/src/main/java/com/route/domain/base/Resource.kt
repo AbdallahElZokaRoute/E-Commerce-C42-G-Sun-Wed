@@ -7,7 +7,9 @@ sealed interface Resource<T> {
     data class Error<T>(val errorMessage: String) : Resource<T>
 }
 
-
+//   1- MVI UI Architecture Pattern ( Practice )
+//   2- Local Composition (Jetpack Compose)
+//   3- Data Store ( SharedPreferences )
 fun <T, R> Resource<T>.mapResource(mapper: (T) -> R): Resource<R> {
     return when (this) {
         is Resource.Error ->
