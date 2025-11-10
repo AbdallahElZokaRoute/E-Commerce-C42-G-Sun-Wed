@@ -31,6 +31,9 @@ import com.route.e_commercec42gsunwed.screens.login.ECommerceLoading
 import com.route.e_commercec42gsunwed.utils.AuthButton
 import com.route.e_commercec42gsunwed.utils.AuthTextField
 
+//   1- Data Store  -> Key- Value pairs
+//   2- Unit Testing ->
+
 @Composable
 fun RegisterScreen(
     modifier: Modifier = Modifier,

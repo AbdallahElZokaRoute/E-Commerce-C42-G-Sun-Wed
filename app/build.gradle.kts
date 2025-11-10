@@ -59,10 +59,13 @@ dependencies {
     ksp(libs.dagger.hilt.android.compiler)
     implementation(libs.cloudy)
     implementation(libs.androidx.hilt.navigation.compose)
+
     implementation(libs.androidx.core.splashscreen)
     implementation(project(":domain"))
     implementation(project(":data"))
     testImplementation(libs.junit)
+    testImplementation(libs.mockk.android)
+    testImplementation(libs.mockk.agent)
     androidTestImplementation(libs.androidx.junit)
     androidTestImplementation(libs.androidx.espresso.core)
     androidTestImplementation(platform(libs.androidx.compose.bom))

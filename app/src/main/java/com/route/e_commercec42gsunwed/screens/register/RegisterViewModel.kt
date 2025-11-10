@@ -6,7 +6,8 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.route.domain.base.Resource
 import com.route.domain.entities.auth.request.RegisterRequestEntity
-import com.route.domain.usecases.RegisterUseCase
+import com.route.domain.usecases.auth.RegisterUseCase
+import com.route.domain.usecases.localStorage.SetTokenUseCase
 import com.route.e_commercec42gsunwed.R
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.launch
@@ -15,6 +16,7 @@ import javax.inject.Inject
 @HiltViewModel
 class RegisterViewModel @Inject constructor(
     private val registerUseCase: RegisterUseCase,
+    private val saveTokenUseCase: SetTokenUseCase
 ) : ViewModel(), RegisterContract.ViewModel {
     val emailState = mutableStateOf("")
     val emailErrorState = mutableStateOf<Int?>(null)
@@ -70,7 +72,7 @@ class RegisterViewModel @Inject constructor(
                         is Resource.Success -> {
                             if (it.data != null) {
                                 _states.value = RegisterContract.States.Success(it.data!!)
-                                // Todo Data Store save Token
+                                saveTokenUseCase.invoke(it.data?.token ?: "")
                                 _events.value = RegisterContract.Events.NavigateToHomeEvent
                             }
                         }

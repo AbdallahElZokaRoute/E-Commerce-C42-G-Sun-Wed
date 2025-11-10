@@ -21,8 +21,10 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.rememberNavController
+import com.route.e_commercec42gsunwed.HomeDestination
 import com.route.e_commercec42gsunwed.LocalNavController
 import com.route.e_commercec42gsunwed.LoginDestination
 import com.route.e_commercec42gsunwed.R
@@ -32,17 +34,32 @@ import kotlinx.coroutines.delay
 
 
 @Composable
-fun SplashScreen(modifier: Modifier = Modifier) {
+fun SplashScreen(modifier: Modifier = Modifier, viewModel: SplashViewModel = hiltViewModel()) {
     val backgroundColor = MaterialTheme.colorScheme.primary
     val navController = LocalNavController.current
     LaunchedEffect(Unit) {
+        viewModel.navigate()
         delay(2_000) // 2_000 millis-> 2 Seconds
         Log.e("Splash", "SplashScreen: Splash 1")
         navController.popBackStack(SplashDestination, true)
+
         Log.e("Splash", "SplashScreen: Splash 2 After Pop Back Stack")
         delay(200)
         Log.e("Splash", "SplashScreen: Splash 3 After Delay")
-        navController.navigate(LoginDestination)
+        when (viewModel.navigationState.value) {
+            SplashDirections.Login -> {
+                navController.navigate(LoginDestination)
+            }
+
+            SplashDirections.Home -> {
+                navController.navigate(HomeDestination)
+            }
+
+            null -> {
+                viewModel.navigate()
+            }
+        }
+
         Log.e("Splash", "SplashScreen: Splash 4 After navigation")
 
         //        navController.popBackStack(SplashDestination, true)
@@ -53,6 +70,8 @@ fun SplashScreen(modifier: Modifier = Modifier) {
             .background(backgroundColor),
         horizontalAlignment = Alignment.CenterHorizontally // Linear Layout (weightSum = 3)
     ) {
+        // Call API Here  ....
+
         Box(
             modifier = Modifier
                 .weight(1F)

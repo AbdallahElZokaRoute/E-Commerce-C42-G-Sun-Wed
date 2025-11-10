@@ -6,9 +6,9 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.route.domain.base.Resource
-import com.route.domain.entities.auth.AuthResponseEntity
 import com.route.domain.entities.auth.request.LoginRequestEntity
-import com.route.domain.usecases.LoginUseCase
+import com.route.domain.usecases.auth.LoginUseCase
+import com.route.domain.usecases.localStorage.SetTokenUseCase
 import com.route.e_commercec42gsunwed.R
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.delay
@@ -18,6 +18,7 @@ import javax.inject.Inject
 @HiltViewModel
 class LoginViewModel @Inject constructor(
     private val loginUseCase: LoginUseCase,
+    private val setTokenUseCase: SetTokenUseCase,
 ) : ViewModel(), LoginContract.ViewModel {
     val emailState = mutableStateOf("")
     val emailErrorState = mutableStateOf<Int?>(null)
@@ -77,8 +78,7 @@ class LoginViewModel @Inject constructor(
                             _events.value = LoginContract.Events.Idle
                             if (it.data != null) {
                                 _states.value = LoginContract.States.Success(it.data!!)
-                                //TODO Save Token In Data Store
-
+                                setTokenUseCase.invoke(it.data?.token ?: "")
                                 _events.value = LoginContract.Events.NavigateToHome
                             }
                         }

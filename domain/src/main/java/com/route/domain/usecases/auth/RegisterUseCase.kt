@@ -1,4 +1,4 @@
-package com.route.domain.usecases
+package com.route.domain.usecases.auth
 
 import com.route.domain.entities.auth.request.RegisterRequestEntity
 import com.route.domain.repository.auth.AuthRepository
