@@ -11,7 +11,7 @@ import org.junit.Test
 
 class MoviesGateWayTest {
     // 1- Target Unit    2- context     3- Expected Result
-    lateinit var moviesRepository: MoviesRepository
+    lateinit var moviesRepository: MoviesRepository  //   API X      Simulate Behavior
     // Paymob <->
 
 
@@ -88,4 +88,8 @@ class MoviesGateWayTest {
 
     }
 
-}
+}  //               10 Testing
+//      Unit Testing                     ( 70%  )
+//      Integration Testing              ( 20%  )
+//      UI Testing - End-To-End Testing  ( 10%  )
+

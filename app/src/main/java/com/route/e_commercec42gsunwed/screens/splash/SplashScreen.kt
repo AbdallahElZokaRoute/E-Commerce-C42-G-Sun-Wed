@@ -33,6 +33,7 @@ import com.route.e_commercec42gsunwed.ui.theme.whiteWith40Opacity
 import kotlinx.coroutines.delay
 
 
+
 @Composable
 fun SplashScreen(modifier: Modifier = Modifier, viewModel: SplashViewModel = hiltViewModel()) {
     val backgroundColor = MaterialTheme.colorScheme.primary
@@ -42,6 +43,15 @@ fun SplashScreen(modifier: Modifier = Modifier, viewModel: SplashViewModel = hil
         delay(2_000) // 2_000 millis-> 2 Seconds
         Log.e("Splash", "SplashScreen: Splash 1")
         navController.popBackStack(SplashDestination, true)
+        //  Paymob ->  Testing Environment ->
+        //             Production Environment
+        //
+        //  Mini Q & A Session ( Today )
+        //  Unit Testing Part 2 (8:00 PM Friday 14 / 11 / 2025  )
+        //  Paymob (Payment Integration) + Adaptive UI (8:00 PM Tuesday 18 / 11 / 2025 )
+        //  Q & A Session  & Feedbacks & Online Photo   ( 8:00 PM Friday 21 / 11 / 2025   )
+
+
 
         Log.e("Splash", "SplashScreen: Splash 2 After Pop Back Stack")
         delay(200)

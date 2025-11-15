@@ -3,6 +3,7 @@ plugins {
     alias(libs.plugins.kotlin.android)
     id("com.google.devtools.ksp")
     id("com.google.dagger.hilt.android")
+    id("kotlin-parcelize")
 }
 
 android {
@@ -43,6 +44,9 @@ dependencies {
     ksp(libs.dagger.hilt.android.compiler)
     implementation(libs.retrofit)
     implementation(libs.logging.interceptor)
+    testImplementation(libs.mockk.android)
+    testImplementation(libs.mockk.agent)
+    testImplementation(libs.turbine)
     implementation(libs.converter.gson)
     implementation(libs.androidx.datastore.preferences)
     implementation(project(":domain"))

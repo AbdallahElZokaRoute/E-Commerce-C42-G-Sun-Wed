@@ -63,6 +63,8 @@ dependencies {
     implementation(libs.androidx.core.splashscreen)
     implementation(project(":domain"))
     implementation(project(":data"))
+    testImplementation(libs.kotlinx.coroutines.test)
+    testImplementation(libs.turbine)
     testImplementation(libs.junit)
     testImplementation(libs.mockk.android)
     testImplementation(libs.mockk.agent)
